@@ -1,0 +1,167 @@
+import random
+#Class selection area - Aiden
+#has to generate a name, and a kit
+
+player_health = 0
+basedamage = 0
+kithealth =0
+kitspeed=0
+name = input(str("Enter username: "))
+def kits(brawler,mage,doctor,tank):
+    kits_list = [brawler,mage,doctor,tank]
+    return kits_list
+    
+    
+def brawler(name, kithealth, kitspeed, basedamage):
+    basedamage = 3
+    kithealth = 20
+    kitspeed=7
+    return(name, kithealth, kitspeed, basedamage)
+
+def mage(name, kithealth, kitspeed, basedamage):
+    basedamage = 2
+    kithealth = 15
+    kitspeed=5
+    return(name, kithealth, kitspeed, basedamage)
+
+def doctor(name, kithealth, kitspeed, basedamage):
+    basedamage = 1
+    kithealth = 15
+    kitspeed=4
+    return(name, kithealth, kitspeed, basedamage)
+
+def tank(name, kithealth, kitspeed, basedamage):
+    basedamage = 3
+    kithealth = 30
+    kitspeed=4
+    return(name, kithealth, kitspeed, basedamage)
+
+pickedclass = False
+classy = ""
+kits(brawler,mage,doctor,tank)
+while pickedclass == False:
+    classy = input("Pick your class: ")
+    if classy == "Brawler":
+        brawler(name, kithealth, kitspeed, basedamage)
+        pickedclass = True
+    elif classy == "Mage":
+        mage(name, kithealth, kitspeed, basedamage)
+        pickedclass = True
+    elif classy == "Doctor":
+        doctor(name, kithealth, kitspeed, basedamage)
+        pickedclass = True
+    elif classy == "Tank":
+        tank(name, kithealth, kitspeed, basedamage)
+        pickedclass = True
+
+kits(brawler,mage,doctor,tank)
+
+#Rotation area - Miles
+
+
+
+
+fight_list = ["Boss",]
+boss_list = ["Slime",]
+def phase_turn(kit = "warrior",name = "mika", kit_health = 30, kit_speed = 1, kit_attack = 40,kit_defence = 0):
+    boss_health = 0
+    boss_defence = 0
+    boss_speed = 0
+    boss_attack = 0
+    boss = ""
+    result = str(input(name + "'s turn. Fight, Check inventory, Or Rest."))
+    if (result == "Fight"):
+        #print("fight selected")
+        fight_upper_limit = len(fight_list)
+        fight_select = one_in_num(fight_upper_limit)
+        if (fight_list[fight_select] == "Boss"):
+            #print("finding Boss")
+            boss_upper_limit = len(boss_list)
+            boss_select = one_in_num(boss_upper_limit)
+            if(boss_list[boss_select] == "Slime"):
+                print("fighting slime")
+                boss_health = 150
+                boss_defence = 10
+                boss_speed = 5
+                boss_attack = 50
+                boss = "Slime"
+    current_boss_health = boss_health
+    current_player_health = kit_health
+    player_turn_status = []
+    boss_turn_status = []
+    while (current_boss_health > 0):
+        boss_defence_multiplier = 0
+        kit_defence_multiplier = 0
+        max_boss_defence = 100
+        max_player_defence = 100
+        current_defence = kit_defence
+        current_boss_defence = boss_defence
+        if (boss_speed > kit_speed):
+            boss_turn_status = boss_fight_turn(boss,boss_attack,current_boss_health,boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, name)
+            player_turn_status = player_fight_turn(boss,current_boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, name)
+        else:
+            player_turn_status = player_fight_turn(boss,current_boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, name)
+            boss_turn_status = boss_fight_turn(boss,boss_attack,current_boss_health,boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, name)
+        current_boss_health = player_turn_status[0]
+        current_boss_defence = player_turn_status[1]
+        max_boss_defence = player_turn_status[2]
+        kit_attack = player_turn_status[3]
+        current_player_health = player_turn_status[4]
+        kit_health = player_turn_status[5]
+
+    return
+
+def one_in_num(upper_limit):
+    index_number = (random.randint(1,upper_limit) - 1)
+    return index_number
+
+def player_fight_turn(boss,boss_health,current_boss_defence, max_boss_defence, player_attack, current_player_health, player_health, player):
+    status = []
+    real_choice_check = False
+    player_choice = input("Rest, Attack, or Block")
+    if (player_choice == "Block"):
+        real_choice_check = True
+        print(str(player) + " selected block")
+        current_defence = 70
+    if (player_choice == "Attack"):
+        real_choice_check = True
+        print(str(player) + " selected fight")
+        boss_defence_multiplier = current_boss_defence - max_boss_defence
+        if (0 > (boss_health + int(player_attack * (boss_defence_multiplier/100)))):
+            boss_health = 0
+            print(str(boss)+" has been defeted")
+        else:
+            boss_health += int(player_attack * (boss_defence_multiplier/100))
+            print(boss +  " is at " + str(boss_health) + " hp") 
+    if (player_choice == "Rest"):
+        real_choice_check = True
+        print(str(name) +" selected rest")
+        if (current_player_health % 5 + current_player_health > player_health):
+            current_player_health = player_health
+            print("max health reached")
+        else:
+            current_player_health += player_health % 5
+            print("healed "+ str(player_health % 5)+" health. " + str(current_player_health) + "/" +str(player_health)+ " health.")
+    if (real_choice_check == False):
+        print(str(player) + ", next time, input a real move")
+    status = [boss_health,current_boss_defence, max_boss_defence, player_attack, current_player_health, player_health]
+    return status
+def boss_fight_turn(boss, boss_attack,current_boss_health,boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, player):
+    status = []
+    rest_added = False
+    chance_list = ["attack", "block", "attack"]
+    if ((current_boss_health < boss_health % 20) and rest_added == False):
+        chance_list.append("rest")
+        rest_added = True
+        if (current_boss_health < boss_health %50):
+            for chance in chance_list:
+                if ("rest" == chance_list[chance]):
+                    chance_list.pop(chance)
+                    rest_added == False
+    choice = random.choice(chance_list)
+    print(choice)
+    if(choice == "rest"):
+        boss_health =   
+    return
+
+phase_turn()
