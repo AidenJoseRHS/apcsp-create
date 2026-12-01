@@ -60,7 +60,6 @@ kits(brawler,mage,doctor,tank)
 
 
 
-
 fight_list = ["Boss",]
 boss_list = ["Slime",]
 def phase_turn(kit = "warrior",name = "mika", kit_health = 30, kit_speed = 1, kit_attack = 40,kit_defence = 0):
@@ -79,7 +78,7 @@ def phase_turn(kit = "warrior",name = "mika", kit_health = 30, kit_speed = 1, ki
             boss_upper_limit = len(boss_list)
             boss_select = one_in_num(boss_upper_limit)
             if(boss_list[boss_select] == "Slime"):
-                print("fighting slime")
+                print("Fighting Slime")
                 boss_health = 150
                 boss_defence = 10
                 boss_speed = 5
