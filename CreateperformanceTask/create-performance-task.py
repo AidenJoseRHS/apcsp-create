@@ -161,7 +161,7 @@ def boss_fight_turn(boss, boss_attack,current_boss_health,boss_health,current_bo
     choice = random.choice(chance_list)
     print(choice)
     if(choice == "rest"):
-        boss_health =   
+        print("yes")
     return
 
 phase_turn()
