@@ -63,8 +63,8 @@ kits(brawler,mage,doctor,tank)
 
 fight_list = ["Boss",]
 boss_list = ["Slime",]
-def phase_turn(kit = "warrior",name = "mika", kit_health = 30, kit_speed = 1, kit_attack = 40,kit_defence = 0):
-    boss_health = 0
+def phase_turn(kit = "warrior",name = "mika", max_kit_health = 30, kit_speed = 1, kit_attack = 40,max_kit_defence = 0):
+    max_boss_health = 0
     boss_defence = 0
     boss_speed = 0
     boss_attack = 0
@@ -80,13 +80,13 @@ def phase_turn(kit = "warrior",name = "mika", kit_health = 30, kit_speed = 1, ki
             boss_select = one_in_num(boss_upper_limit)
             if(boss_list[boss_select] == "Slime"):
                 print("fighting slime")
-                boss_health = 150
+                max_boss_health = 150
                 boss_defence = 10
                 boss_speed = 5
                 boss_attack = 50
                 boss = "Slime"
-    current_boss_health = boss_health
-    current_player_health = kit_health
+    current_boss_health = max_boss_health
+    current_player_health = max_kit_health
     player_turn_status = []
     boss_turn_status = []
     while (current_boss_health > 0):
@@ -94,14 +94,38 @@ def phase_turn(kit = "warrior",name = "mika", kit_health = 30, kit_speed = 1, ki
         kit_defence_multiplier = 0
         max_boss_defence = 100
         max_player_defence = 100
-        current_defence = kit_defence
+        current_kit_defence = max_kit_defence
         current_boss_defence = boss_defence
         if (boss_speed > kit_speed):
-            boss_turn_status = boss_fight_turn(boss,boss_attack,current_boss_health,boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, name)
-            player_turn_status = player_fight_turn(boss,current_boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, name)
+            boss_turn_status = boss_fight_turn(boss,
+                                               boss_attack,
+                                               current_boss_health,max_boss_health,
+                                               current_boss_defence, max_boss_defence,
+                                               name,
+                                               kit_attack,
+                                               current_player_health,max_kit_health,
+                                               kit_defence_multiplier,current_kit_defence,max_kit_defence)
+            player_turn_status = player_fight_turn(boss,
+                                                   current_boss_health,
+                                                   current_boss_defence,max_boss_defence,
+                                                   name,
+                                                   kit_attack,
+                                                   current_player_health,max_kit_health,)
         else:
-            player_turn_status = player_fight_turn(boss,current_boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, name)
-            boss_turn_status = boss_fight_turn(boss,boss_attack,current_boss_health,boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, name)
+            player_turn_status = player_fight_turn(boss,
+                                                   current_boss_health,
+                                                   current_boss_defence,max_boss_defence,
+                                                   name,
+                                                   kit_attack,
+                                                   current_player_health,max_kit_health,)
+            boss_turn_status = boss_fight_turn(boss,
+                                               boss_attack,
+                                               current_boss_health,max_boss_health,
+                                               current_boss_defence, max_boss_defence,
+                                               name,
+                                               kit_attack,
+                                               current_player_health,max_kit_health,
+                                               kit_defence_multiplier,current_kit_defence,max_kit_defence)
         current_boss_health = player_turn_status[0]
         current_boss_defence = player_turn_status[1]
         max_boss_defence = player_turn_status[2]
@@ -115,7 +139,13 @@ def one_in_num(upper_limit):
     index_number = (random.randint(1,upper_limit) - 1)
     return index_number
 
-def player_fight_turn(boss,boss_health,current_boss_defence, max_boss_defence, player_attack, current_player_health, player_health, player):
+def player_fight_turn(boss,
+                      boss_health,
+                      current_boss_defence,max_boss_defence,
+                      player,
+                      player_attack,
+                      current_player_health,player_health,
+                      ):
     status = []
     real_choice_check = False
     player_choice = input("Rest, Attack, or Block")
@@ -132,7 +162,7 @@ def player_fight_turn(boss,boss_health,current_boss_defence, max_boss_defence, p
             print(str(boss)+" has been defeted")
         else:
             boss_health += int(player_attack * (boss_defence_multiplier/100))
-            print(boss +  " is at " + str(boss_health) + " hp") 
+            print(boss +  " is at " + str(boss_health) + " HP") 
     if (player_choice == "Rest"):
         real_choice_check = True
         print(str(name) +" selected rest")
@@ -146,14 +176,21 @@ def player_fight_turn(boss,boss_health,current_boss_defence, max_boss_defence, p
         print(str(player) + ", next time, input a real move")
     status = [boss_health,current_boss_defence, max_boss_defence, player_attack, current_player_health, player_health]
     return status
-def boss_fight_turn(boss, boss_attack,current_boss_health,boss_health,current_boss_defence, max_boss_defence,kit_attack, current_player_health, kit_health, player):
+def boss_fight_turn(boss,
+                    boss_attack,
+                    current_boss_health,max_boss_health,
+                    current_boss_defence, max_boss_defence,
+                    player,
+                    kit_attack,
+                    current_player_health,max_kit_health,
+                    kit_defence_multiplier,current_kit_defence,max_kit_defence):
     status = []
     rest_added = False
     chance_list = ["attack", "block", "attack"]
-    if ((current_boss_health < boss_health % 20) and rest_added == False):
+    if ((current_boss_health < max_boss_health % 20) and rest_added == False):
         chance_list.append("rest")
         rest_added = True
-        if (current_boss_health < boss_health %50):
+        if (current_boss_health < max_boss_health %50):
             for chance in chance_list:
                 if ("rest" == chance_list[chance]):
                     chance_list.pop(chance)
@@ -161,7 +198,30 @@ def boss_fight_turn(boss, boss_attack,current_boss_health,boss_health,current_bo
     choice = random.choice(chance_list)
     print(choice)
     if(choice == "rest"):
-        print("yes")
-    return
+        if((current_boss_health + max_boss_health %10) > max_boss_health):
+            current_boss_health = max_boss_health
+            print("boss is at maximum HP")
+        else:
+            current_boss_health += max_boss_health %10
+    if(choice == "attack"):
+        print(str(boss) + " selected fight")
+        kit_defence_multiplier = current_kit_defence - max_kit_defence
+        if (0 > (current_player_health + int(boss_attack * (kit_defence_multiplier/100)))):
+            current_player_health = 0
+            print(str(boss)+" has been defeted")
+        else:
+            current_player_health += int(boss_attack * (kit_defence_multiplier/100))
+            print(str(player) +  " is at " + str(current_player_health) + " HP")
+    if(choice == "block"):
+        print(str(player) + " selected block")
+        current_boss_defence = 70
+    status = [boss,boss_attack,
+              current_boss_health,
+              max_boss_health,current_boss_defence,
+              max_boss_defence,kit_attack,
+              current_player_health,max_kit_health,
+              player,kit_defence_multiplier,
+              current_kit_defence, max_kit_defence]
+    return status
 
 phase_turn()
