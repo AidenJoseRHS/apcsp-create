@@ -82,13 +82,13 @@ def phase_turn(kit = "warrior",kit_name = "mika", max_kit_health = 100, kit_spee
                 max_boss_health = 150
                 boss_defence = 10
                 boss_speed = 5
-                boss_attack = 50
+                boss_attack = 20
                 boss = "Slime"
     current_boss_health = max_boss_health
     current_kit_health = max_kit_health
     kit_turn_status = []
     boss_turn_status = []
-    while (current_boss_health > 0 or current_kit_health > 0):
+    while (current_boss_health > 0 and current_kit_health > 0):
         boss_defence_multiplier = 0
         kit_defence_multiplier = 0
         max_boss_defence = 100
@@ -210,22 +210,24 @@ def boss_fight_turn(boss,
                     kit_defence_multiplier,current_kit_defence,max_kit_defence):
     status = []
     rest_added = False
-    chance_list = ["attack", "block", "attack"]
+    chance_list = ["attack", "block", "block"]
     if ((current_boss_health < max_boss_health * .2) and rest_added == False):
         chance_list.append("rest")
         rest_added = True
-        if (current_boss_health < max_boss_health *.5):
-            for chance in chance_list:
-                if ("rest" == chance_list[chance]):
-                    chance_list.pop(chance)
-                    rest_added = False
+    if ((current_boss_health > max_boss_health *.5) and rest_added == True):
+        for chance in chance_list:
+            if (chance == "rest"):
+                chance_list.remove(chance)
+                rest_added = False
     choice = random.choice(chance_list)
     if(choice == "rest"):
-        if((current_boss_health + max_boss_health * .25) > max_boss_health):
+        print(str(boss)+ " selected rest")
+        if((current_boss_health + (max_boss_health * .25)) > max_boss_health):
             current_boss_health = max_boss_health
             print("boss is at maximum HP")
         else:
             current_boss_health += (max_boss_health * .25)
+            print(str(boss) + " recovered " + str(max_boss_health * .25)+ " HP. " + str(boss) + " is at " + str(current_boss_health) + " HP.")
     if(choice == "attack"):
         print(str(boss) + " selected fight")
         kit_defence_multiplier = current_kit_defence - max_kit_defence
