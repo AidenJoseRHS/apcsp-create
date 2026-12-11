@@ -68,22 +68,25 @@ def phase_turn(kit = "warrior",kit_name = "mika", max_kit_health = 100, kit_spee
     boss_speed = 0
     boss_attack = 0
     boss = ""
-    result = str(input(kit_name + "'s turn. Fight, Check inventory, Or Rest."))
-    if (result == "Fight"):
-        #print("fight selected")
-        fight_upper_limit = len(fight_list)
-        fight_select = one_in_num(fight_upper_limit)
-        if (fight_list[fight_select] == "Boss"):
-            #print("finding Boss")
-            boss_upper_limit = len(boss_list)
-            boss_select = one_in_num(boss_upper_limit)
-            if(boss_list[boss_select] == "Slime"):
-                print("Fighting Slime")
-                max_boss_health = 150
-                boss_defence = 10
-                boss_speed = 5
-                boss_attack = 20
-                boss = "Slime"
+    real_result_check = False
+    while(real_result_check == False):
+        result = str(input(kit_name + "'s turn. Fight, Check inventory, Or Rest."))
+        if (result == "Fight"):
+            real_result_check = True
+            #print("fight selected")
+            fight_upper_limit = len(fight_list)
+            fight_select = one_in_num(fight_upper_limit)
+    if (fight_list[fight_select] == "Boss"):
+        #print("finding Boss")
+        boss_upper_limit = len(boss_list)
+        boss_select = one_in_num(boss_upper_limit)
+        if(boss_list[boss_select] == "Slime"):
+            print("Fighting Slime")
+            max_boss_health = 150
+            boss_defence = 10
+            boss_speed = 5
+            boss_attack = 20
+            boss = "Slime"        
     current_boss_health = max_boss_health
     current_kit_health = max_kit_health
     kit_turn_status = []
@@ -187,7 +190,7 @@ def kit_fight_turn(boss,
                       ):
     status = []
     real_choice_check = False
-    player_choice = input("Rest, Attack, or Block")
+    player_choice = input("Rest, Attack, or Block ")
     if (player_choice == "Block"):
         real_choice_check = True
         kit_block_token = True
@@ -274,4 +277,4 @@ def boss_fight_turn(boss,
               kit_defence_multiplier,current_kit_defence, max_kit_defence,
               boss_block_token,kit_block_token]
     return status
-phase_turn()
+phase_turn(classy, name,)
