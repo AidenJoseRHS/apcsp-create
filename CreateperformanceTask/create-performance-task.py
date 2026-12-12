@@ -1,16 +1,12 @@
 import random
-#Class selection area - Aiden
-#has to generate a name, and a kit
+
+#Aidens portion
 
 player_health = 0
 basedamage = 0
 kithealth =0
 kitspeed=0
-name = input(str("Enter username: "))
-def kits(brawler,mage,doctor,tank):
-    kits_list = [brawler,mage,doctor,tank]
-    return kits_list
-    
+name = input(str("Enter username: ")) 
     
 def brawler(name, kithealth, kitspeed, basedamage):
     basedamage = 3
@@ -21,24 +17,25 @@ def brawler(name, kithealth, kitspeed, basedamage):
 def mage(name, kithealth, kitspeed, basedamage):
     basedamage = 2
     kithealth = 15
-    kitspeed=5
+    kitspeed = 5
     return(name, kithealth, kitspeed, basedamage)
 
-def doctor(name, kithealth, kitspeed, basedamage):
+def doctor():
     basedamage = 1
     kithealth = 15
     kitspeed=4
-    return(name, kithealth, kitspeed, basedamage)
+    return()
 
-def tank(name, kithealth, kitspeed, basedamage):
+def tank():
+    status = []
     basedamage = 3
     kithealth = 30
     kitspeed=4
-    return(name, kithealth, kitspeed, basedamage)
+    status = [basedamage, kithealth, kitspeed]
+    return(status)
 
 pickedclass = False
 classy = ""
-kits(brawler,mage,doctor,tank)
 while pickedclass == False:
     classy = input("Pick your class: ")
     if classy == "Brawler":
@@ -51,14 +48,13 @@ while pickedclass == False:
         doctor(name, kithealth, kitspeed, basedamage)
         pickedclass = True
     elif classy == "Tank":
-        tank(name, kithealth, kitspeed, basedamage)
+        kit_status = tank()
+        basedamage = kit_status[0]
+        kithealth = kit_status[1]
+        kit_speed = kit_status[2]
         pickedclass = True
 
-kits(brawler,mage,doctor,tank)
-
-#Rotation area - Miles
-
-
+#Miles portion
 
 fight_list = ["Boss",]
 boss_list = ["Slime",]
