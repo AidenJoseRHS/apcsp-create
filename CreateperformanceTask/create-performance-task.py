@@ -9,30 +9,40 @@ kitspeed=0
 name = input(str("Enter username: "))
     
     
-def brawler(name, kithealth, kitspeed, basedamage):
+def brawler():
+    status = []
     basedamage = 3
     kithealth = 20
     kitspeed=7
-    return(name, kithealth, kitspeed, basedamage)
+    base_kit_defence = 7
+    status = [basedamage, kithealth, kitspeed,base_kit_defence]
+    return(status)
 
-def mage(name, kithealth, kitspeed, basedamage):
+def mage():
+    status = []
     basedamage = 2
     kithealth = 15
     kitspeed = 5
-    return(name, kithealth, kitspeed, basedamage)
+    base_kit_defence = 5
+    status = [basedamage, kithealth, kitspeed,base_kit_defence]
+    return(status)
 
 def doctor():
+    status = []
     basedamage = 1
     kithealth = 15
     kitspeed=4
-    return()
+    base_kit_defence = 3
+    status = [basedamage, kithealth, kitspeed,base_kit_defence]
+    return(status)
 
 def tank():
     status = []
     basedamage = 3
     kithealth = 30
     kitspeed=4
-    status = [basedamage, kithealth, kitspeed]
+    base_kit_defence = 11
+    status = [basedamage, kithealth, kitspeed,base_kit_defence]
     return(status)
 
 pickedclass = False
@@ -40,19 +50,32 @@ classy = ""
 while pickedclass == False:
     classy = input("Pick your class: ")
     if classy == "Brawler":
-        brawler(name, kithealth, kitspeed, basedamage)
+        kit_status = brawler()
+        basedamage = kit_status[0]
+        kithealth = kit_status[1]
+        kit_speed = kit_status[2]
+        base_defense = kit_status[3]
         pickedclass = True
     elif classy == "Mage":
-        mage(name, kithealth, kitspeed, basedamage)
+        basedamage = kit_status[0]
+        kithealth = kit_status[1]
+        kit_speed = kit_status[2]
+        base_defense = kit_status[3]
+        kit_status = mage()
         pickedclass = True
     elif classy == "Doctor":
-        doctor(name, kithealth, kitspeed, basedamage)
+        kit_status = doctor()
+        basedamage = kit_status[0]
+        kithealth = kit_status[1]
+        kit_speed = kit_status[2]
+        base_defense = kit_status[3]
         pickedclass = True
     elif classy == "Tank":
         kit_status = tank()
         basedamage = kit_status[0]
         kithealth = kit_status[1]
         kit_speed = kit_status[2]
+        base_defense = kit_status[3]
         pickedclass = True
 
 
@@ -86,13 +109,13 @@ def phase_turn(kit = "warrior",kit_name = "mika", max_kit_health = 100, kit_spee
             boss_speed = 5
             boss_attack = 20
             boss = "Slime"       
-            if(boss_list[boss_select] == "Strider"):
-                print("Fighting Strider")
-                max_boss_health = 100
-                boss_defence = 10
-                boss_speed = 20
-                boss_attack = 20
-                boss = "Strider"
+        if(boss_list[boss_select] == "Strider"):
+            print("Fighting Strider")
+            max_boss_health = 100
+            boss_defence = 10
+            boss_speed = 20
+            boss_attack = 20
+            boss = "Strider"
              
     current_boss_health = max_boss_health
     current_kit_health = max_kit_health
