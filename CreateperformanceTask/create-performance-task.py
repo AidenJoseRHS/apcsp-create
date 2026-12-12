@@ -21,7 +21,7 @@ def brawler():
 
 def mage():
     status = []
-    basedamage = 30
+    basedamage = 60
     kithealth = 80
     kitspeed = 12
     base_kit_defence = 5
