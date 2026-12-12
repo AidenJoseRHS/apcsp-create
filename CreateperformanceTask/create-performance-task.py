@@ -2,83 +2,118 @@ import random
 #Class selection area - Aiden
 #has to generate a name, and a kit
 
-player_health = 0
-basedamage = 0
-kithealth =0
-kitspeed=0
-base_kit_defence=0
-name = input(str("Enter username: "))
+# player_health = 0
+# basedamage = 0
+# kithealth =0
+# kitspeed=0
+# base_kit_defence=0
+# name = input(str("Enter username: "))
     
     
-def brawler():
-    status = []
-    basedamage = 40
-    kithealth = 100
-    kitspeed=10
-    base_kit_defence = 10
-    status = [basedamage, kithealth, kitspeed,base_kit_defence]
-    return(status)
+# def brawler():
+#     status = []
+#     basedamage = 40
+#     kithealth = 100
+#     kitspeed=10
+#     base_kit_defence = 10
+#     status = [basedamage, kithealth, kitspeed,base_kit_defence]
+#     return(status)
 
-def mage():
-    status = []
-    basedamage = 30
-    kithealth = 80
-    kitspeed = 12
-    base_kit_defence = 5
-    status = [basedamage, kithealth, kitspeed,base_kit_defence]
-    return(status)
+# def mage():
+#     status = []
+#     basedamage = 30
+#     kithealth = 80
+#     kitspeed = 12
+#     base_kit_defence = 5
+#     status = [basedamage, kithealth, kitspeed,base_kit_defence]
+#     return(status)
 
-def doctor():
-    status = []
-    basedamage = 19
-    kithealth = 75
-    kitspeed=8
-    base_kit_defence = 3
-    status = [basedamage, kithealth, kitspeed,base_kit_defence]
-    return(status)
+# def doctor():
+#     status = []
+#     basedamage = 19
+#     kithealth = 75
+#     kitspeed=8
+#     base_kit_defence = 3
+#     status = [basedamage, kithealth, kitspeed,base_kit_defence]
+#     return(status)
 
-def tank():
-    status = []
-    basedamage = 25
-    kithealth = 150
-    kitspeed=6
-    base_kit_defence = 11
-    status = [basedamage, kithealth, kitspeed,base_kit_defence]
-    return(status)
+# def tank():
+#     status = []
+#     basedamage = 25
+#     kithealth = 150
+#     kitspeed=6
+#     base_kit_defence = 11
+#     status = [basedamage, kithealth, kitspeed,base_kit_defence]
+#     return(status)
+
+# pickedclass = False
+# classy = ""
+# while pickedclass == False:
+#     print("Classes: Brawler, Mage, Doctor, Tank")
+#     classy = input("Pick your class: ")
+#     if classy == "Brawler":
+#         kit_status = brawler()
+#         basedamage = kit_status[0]
+#         kithealth = kit_status[1]
+#         kit_speed = kit_status[2]
+#         base_defense = kit_status[3]
+#         pickedclass = True
+#     elif classy == "Mage":
+#         kit_status = mage()
+#         basedamage = kit_status[0]
+#         kithealth = kit_status[1]
+#         kit_speed = kit_status[2]
+#         base_defense = kit_status[3]
+#         pickedclass = True
+#     elif classy == "Doctor":
+#         kit_status = doctor()
+#         basedamage = kit_status[0]
+#         kithealth = kit_status[1]
+#         kit_speed = kit_status[2]
+#         base_defense = kit_status[3]
+#         pickedclass = True
+#     elif classy == "Tank":
+#         kit_status = tank()
+#         basedamage = kit_status[0]
+#         kithealth = kit_status[1]
+#         kit_speed = kit_status[2]
+#         base_defense = kit_status[3]
+#         pickedclass = True
+
+classes = ["Brawler", "Mage", "Doctor", "Tank"]
+
+class_stats = [
+    [40, 100, 10, 10],
+    [30, 80, 12, 5],
+    [19, 75, 8, 3],
+    [25, 150, 6, 11]
+]
+
+def choose_class(class_name):
+    for i in range(len(classes)):
+        if class_name == classes[i]:
+            return class_stats[i]
+    return None
+
+name = input("Enter username: ")
 
 pickedclass = False
-classy = ""
+
 while pickedclass == False:
     print("Classes: Brawler, Mage, Doctor, Tank")
-    classy = input("Pick your class: ")
-    if classy == "Brawler":
-        kit_status = brawler()
+    classy = input("Pick your class: ").title()
+
+    kit_status = choose_class(classy)
+
+    if kit_status != None:
         basedamage = kit_status[0]
         kithealth = kit_status[1]
         kit_speed = kit_status[2]
         base_defense = kit_status[3]
+
         pickedclass = True
-    elif classy == "Mage":
-        kit_status = mage()
-        basedamage = kit_status[0]
-        kithealth = kit_status[1]
-        kit_speed = kit_status[2]
-        base_defense = kit_status[3]
-        pickedclass = True
-    elif classy == "Doctor":
-        kit_status = doctor()
-        basedamage = kit_status[0]
-        kithealth = kit_status[1]
-        kit_speed = kit_status[2]
-        base_defense = kit_status[3]
-        pickedclass = True
-    elif classy == "Tank":
-        kit_status = tank()
-        basedamage = kit_status[0]
-        kithealth = kit_status[1]
-        kit_speed = kit_status[2]
-        base_defense = kit_status[3]
-        pickedclass = True
+    else:
+        print("Invalid class. Try again.")
 
 
 #Rotation area - Miles
