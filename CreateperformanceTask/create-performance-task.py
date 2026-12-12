@@ -1,6 +1,6 @@
+# This section was written by my collaborative peer.
+
 import random
-#Class selection area - Aiden
-#has to generate a name, and a kit
 
 player_health = 0
 basedamage = 0
@@ -81,8 +81,7 @@ while pickedclass == False:
         pickedclass = True
 
 
-#Rotation area - Miles
-#Miles portion
+# This section was written by me.
 
 fight_list = ["Boss",]
 boss_list = ["Slime", "Strider"]
@@ -95,14 +94,12 @@ def phase_turn(kit = "warrior",kit_name = "mika", max_kit_health = 100, kit_spee
     boss = ""
     real_result_check = False
     while(real_result_check == False):
-        result = str(input(kit_name + "'s turn. Fight, Check inventory, Or Rest."))
+        result = str(input(kit_name + "'s turn. Fight?"))
         if (result == "Fight"):
             real_result_check = True
-            #print("fight selected")
             fight_upper_limit = len(fight_list)
             fight_select = one_in_num(fight_upper_limit)
     if (fight_list[fight_select] == "Boss"):
-        #print("finding Boss")
         boss_upper_limit = len(boss_list)
         boss_select = one_in_num(boss_upper_limit)
         if(boss_list[boss_select] == "Slime"):
@@ -150,7 +147,6 @@ def phase_turn(kit = "warrior",kit_name = "mika", max_kit_health = 100, kit_spee
             max_boss_health = boss_turn_status[3]
             boss_block_token = boss_turn_status[13]
             kit_block_token = boss_turn_status[14]
-            print(current_kit_health)
             if (current_boss_health <= 0 or current_kit_health <= 0):
                 break
             kit_turn_status = kit_fight_turn(boss,
@@ -205,7 +201,6 @@ def phase_turn(kit = "warrior",kit_name = "mika", max_kit_health = 100, kit_spee
             max_boss_health = boss_turn_status[3]
             boss_block_token = boss_turn_status[13]
             kit_block_token = boss_turn_status[14]
-            print(current_kit_health)
             if (current_boss_health <= 0 or current_kit_health <= 0):
                 break
     return
