@@ -58,10 +58,8 @@ kits(brawler,mage,doctor,tank)
 
 #Rotation area - Miles
 
-
-
 fight_list = ["Boss",]
-boss_list = ["Slime",]
+boss_list = ["Slime", "Strider"]
 def phase_turn(kit = "warrior",kit_name = "mika", max_kit_health = 100, kit_speed = 10, kit_attack = 40,max_kit_defence = 100, kit_defence = 10):
     max_boss_health = 0
     boss_defence = 0
@@ -82,8 +80,15 @@ def phase_turn(kit = "warrior",kit_name = "mika", max_kit_health = 100, kit_spee
                 max_boss_health = 150
                 boss_defence = 10
                 boss_speed = 5
-                boss_attack = 20
+                boss_attack = 40
                 boss = "Slime"
+            if(boss_list[boss_select] == "Strider"):
+                max_boss_health = 100
+                boss_defence = 10
+                boss_speed = 20
+                boss_attack = 20
+                boss = "Strider"
+            
     current_boss_health = max_boss_health
     current_kit_health = max_kit_health
     kit_turn_status = []
@@ -249,4 +254,4 @@ def boss_fight_turn(boss,
               current_player_health,max_kit_health,
               kit_defence_multiplier,current_kit_defence, max_kit_defence]
     return status
-phase_turn()
+phase_turn(classy, name)
