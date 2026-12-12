@@ -12,36 +12,36 @@ name = input(str("Enter username: "))
     
 def brawler():
     status = []
-    basedamage = 3
-    kithealth = 20
-    kitspeed=7
-    base_kit_defence = 7
+    basedamage = 40
+    kithealth = 100
+    kitspeed=10
+    base_kit_defence = 10
     status = [basedamage, kithealth, kitspeed,base_kit_defence]
     return(status)
 
 def mage():
     status = []
-    basedamage = 2
-    kithealth = 15
-    kitspeed = 5
+    basedamage = 30
+    kithealth = 80
+    kitspeed = 12
     base_kit_defence = 5
     status = [basedamage, kithealth, kitspeed,base_kit_defence]
     return(status)
 
 def doctor():
     status = []
-    basedamage = 1
-    kithealth = 15
-    kitspeed=4
+    basedamage = 19
+    kithealth = 75
+    kitspeed=8
     base_kit_defence = 3
     status = [basedamage, kithealth, kitspeed,base_kit_defence]
     return(status)
 
 def tank():
     status = []
-    basedamage = 3
-    kithealth = 30
-    kitspeed=4
+    basedamage = 25
+    kithealth = 150
+    kitspeed=6
     base_kit_defence = 11
     status = [basedamage, kithealth, kitspeed,base_kit_defence]
     return(status)
@@ -49,6 +49,7 @@ def tank():
 pickedclass = False
 classy = ""
 while pickedclass == False:
+    print("Classes: Brawler, Mage, Doctor, Tank")
     classy = input("Pick your class: ")
     if classy == "Brawler":
         kit_status = brawler()
