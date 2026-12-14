@@ -1,84 +1,43 @@
 # This section was written by my collaborative peer.
-
 import random
 
-player_health = 0
-basedamage = 0
-kithealth =0
-kitspeed=0
-base_kit_defence=0
-name = input(str("Enter username: "))
-    
-    
-def brawler():
-    status = []
-    basedamage = 40
-    kithealth = 100
-    kitspeed=10
-    base_kit_defence = 10
-    status = [basedamage, kithealth, kitspeed,base_kit_defence]
-    return(status)
 
-def mage():
-    status = []
-    basedamage = 60
-    kithealth = 80
-    kitspeed = 12
-    base_kit_defence = 5
-    status = [basedamage, kithealth, kitspeed,base_kit_defence]
-    return(status)
+classes = ["Brawler", "Mage", "Doctor", "Tank"]
 
-def doctor():
-    status = []
-    basedamage = 19
-    kithealth = 75
-    kitspeed=8
-    base_kit_defence = 3
-    status = [basedamage, kithealth, kitspeed,base_kit_defence]
-    return(status)
+class_stats = [
+    [30, 100, 10, 10],
+    [40, 80, 12, 5],
+    [19, 75, 8, 3],
+    [25, 150, 6, 11]
+]
 
-def tank():
-    status = []
-    basedamage = 25
-    kithealth = 150
-    kitspeed=6
-    base_kit_defence = 11
-    status = [basedamage, kithealth, kitspeed,base_kit_defence]
-    return(status)
+def choose_class(class_name):
+    for i in range(len(classes)):
+        if class_name == classes[i]:
+            return class_stats[i]
+    return None
+
+name = input("Enter username: ")
 
 pickedclass = False
-classy = ""
+
 while pickedclass == False:
     print("Classes: Brawler, Mage, Doctor, Tank")
-    classy = input("Pick your class: ")
-    if classy == "Brawler":
-        kit_status = brawler()
+    classy = input("Pick your class: ").title()
+
+    kit_status = choose_class(classy)
+
+    if kit_status != None:
         basedamage = kit_status[0]
         kithealth = kit_status[1]
         kit_speed = kit_status[2]
         base_defense = kit_status[3]
+
         pickedclass = True
-    elif classy == "Mage":
-        kit_status = mage()
-        basedamage = kit_status[0]
-        kithealth = kit_status[1]
-        kit_speed = kit_status[2]
-        base_defense = kit_status[3]
-        pickedclass = True
-    elif classy == "Doctor":
-        kit_status = doctor()
-        basedamage = kit_status[0]
-        kithealth = kit_status[1]
-        kit_speed = kit_status[2]
-        base_defense = kit_status[3]
-        pickedclass = True
-    elif classy == "Tank":
-        kit_status = tank()
-        basedamage = kit_status[0]
-        kithealth = kit_status[1]
-        kit_speed = kit_status[2]
-        base_defense = kit_status[3]
-        pickedclass = True
+    else:
+        print("Invalid class. Try again.")
+
+
 
 
 # This section was written by me.
