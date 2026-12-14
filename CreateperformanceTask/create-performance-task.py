@@ -1,9 +1,8 @@
 # This section was written by my collaborative peer.
 import random
 
-
 classes = ["Brawler", "Mage", "Doctor", "Tank"]
-
+                      
 class_stats = [
     [30, 100, 10, 10],
     [40, 80, 12, 5],
@@ -36,8 +35,6 @@ while pickedclass == False:
         pickedclass = True
     else:
         print("Invalid class. Try again.")
-
-
 
 
 # This section was written by me.
